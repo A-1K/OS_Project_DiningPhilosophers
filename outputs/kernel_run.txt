@@ -1,0 +1,125 @@
+kernel: 7.2.92024417
+Mon Dec 21 05:07:55 PM PKT 2026
+Dining Philosophers: 5 philosophers, 5 meals each, waiter OFF
+[  0.000] Philosopher 2 is THINKING
+[  0.000] Philosopher 1 is THINKING
+[  0.000] Philosopher 0 is THINKING
+[  0.000] Philosopher 4 is THINKING
+[  0.001] Philosopher 3 is THINKING
+[  0.075] Philosopher 1 is HUNGRY
+[  0.075] Philosopher 4 is HUNGRY
+[  0.075] Philosopher 0 is HUNGRY
+[  0.146] Philosopher 3 is HUNGRY
+[  0.177] Philosopher 2 is HUNGRY
+
+DEADLOCK: nobody has eaten for 3 seconds (0 of 25 meals done). Giving up.
+exit code: 2
+Dining Philosophers: 5 philosophers, 5 meals each, waiter ON
+[  0.001] Philosopher 0 is THINKING
+[  0.001] Philosopher 2 is THINKING
+[  0.001] Philosopher 3 is THINKING
+[  0.001] Philosopher 1 is THINKING
+[  0.001] Philosopher 4 is THINKING
+[  0.055] Philosopher 4 is HUNGRY
+[  0.059] Philosopher 0 is HUNGRY
+[  0.069] Philosopher 1 is HUNGRY
+[  0.144] Philosopher 3 is HUNGRY
+[  0.147] Philosopher 2 is HUNGRY
+[  0.188] Philosopher 1 is EATING
+[  0.313] Philosopher 1 is THINKING
+[  0.313] Philosopher 0 is EATING
+[  0.418] Philosopher 0 is THINKING
+[  0.419] Philosopher 4 is EATING
+[  0.433] Philosopher 1 is HUNGRY
+[  0.520] Philosopher 3 is EATING
+[  0.520] Philosopher 4 is THINKING
+[  0.547] Philosopher 0 is HUNGRY
+[  0.580] Philosopher 4 is HUNGRY
+[  0.620] Philosopher 3 is THINKING
+[  0.623] Philosopher 2 is EATING
+[  0.701] Philosopher 3 is HUNGRY
+[  0.724] Philosopher 2 is THINKING
+[  0.724] Philosopher 1 is EATING
+[  0.826] Philosopher 1 is THINKING
+[  0.826] Philosopher 0 is EATING
+[  0.850] Philosopher 2 is HUNGRY
+[  0.929] Philosopher 0 is THINKING
+[  0.929] Philosopher 4 is EATING
+[  0.942] Philosopher 1 is HUNGRY
+[  1.029] Philosopher 4 is THINKING
+[  1.030] Philosopher 3 is EATING
+[  1.054] Philosopher 0 is HUNGRY
+[  1.131] Philosopher 3 is THINKING
+[  1.131] Philosopher 2 is EATING
+[  1.151] Philosopher 4 is HUNGRY
+[  1.241] Philosopher 2 is THINKING
+[  1.241] Philosopher 1 is EATING
+[  1.256] Philosopher 3 is HUNGRY
+[  1.350] Philosopher 1 is THINKING
+[  1.351] Philosopher 0 is EATING
+[  1.353] Philosopher 2 is HUNGRY
+[  1.454] Philosopher 0 is THINKING
+[  1.455] Philosopher 4 is EATING
+[  1.488] Philosopher 1 is HUNGRY
+[  1.527] Philosopher 0 is HUNGRY
+[  1.603] Philosopher 4 is THINKING
+[  1.603] Philosopher 3 is EATING
+[  1.732] Philosopher 4 is HUNGRY
+[  1.734] Philosopher 3 is THINKING
+[  1.734] Philosopher 2 is EATING
+[  1.892] Philosopher 1 is EATING
+[  1.894] Philosopher 3 is HUNGRY
+[  1.896] Philosopher 2 is THINKING
+[  1.976] Philosopher 2 is HUNGRY
+[  2.002] Philosopher 1 is THINKING
+[  2.002] Philosopher 0 is EATING
+[  2.096] Philosopher 1 is HUNGRY
+[  2.109] Philosopher 0 is THINKING
+[  2.109] Philosopher 4 is EATING
+[  2.249] Philosopher 4 is THINKING
+[  2.249] Philosopher 0 is HUNGRY
+[  2.250] Philosopher 3 is EATING
+[  2.387] Philosopher 3 is THINKING
+[  2.389] Philosopher 2 is EATING
+[  2.399] Philosopher 4 is HUNGRY
+[  2.533] Philosopher 2 is THINKING
+[  2.533] Philosopher 1 is EATING
+[  2.541] Philosopher 3 is HUNGRY
+[  2.710] Philosopher 2 is HUNGRY
+[  2.710] Philosopher 1 is DONE
+[  2.712] Philosopher 0 is EATING
+[  2.846] Philosopher 0 is DONE
+[  2.846] Philosopher 4 is EATING
+[  2.987] Philosopher 4 is DONE
+[  2.987] Philosopher 3 is EATING
+[  3.087] Philosopher 3 is DONE
+[  3.088] Philosopher 2 is EATING
+[  3.222] Philosopher 2 is DONE
+
+All philosophers finished.
+  Philosopher 0 ate 5 times
+  Philosopher 1 ate 5 times
+  Philosopher 2 ate 5 times
+  Philosopher 3 ate 5 times
+  Philosopher 4 ate 5 times
+  Neighbours eating together: 0 times
+exit code: 0
+[  242.010683] dining: init done, waiter OFF
+[  668.613409] dining: init done, waiter OFF
+[  672.570505] dining: init done, waiter ON
+[  855.900369] dining: init done, waiter OFF
+[  858.967696] dining: init done, waiter ON
+[  897.135002] dining: init done, waiter OFF
+[  901.138760] dining: init done, waiter ON
+[  904.446660] dining: init done, waiter ON
+[  907.886041] dining: init done, waiter ON
+[  911.830073] dining: init done, waiter ON
+[  915.714417] dining: init done, waiter ON
+[  919.599424] dining: init done, waiter ON
+[  922.884171] dining: init done, waiter ON
+[  927.034705] dining: init done, waiter ON
+[  930.571524] dining: init done, waiter ON
+[  934.486702] dining: init done, waiter ON
+[  937.731548] dining: init done, waiter ON
+[ 1031.824121] dining: init done, waiter OFF
+[ 1035.216592] dining: init done, waiter ON
