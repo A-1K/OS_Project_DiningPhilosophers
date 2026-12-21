@@ -1,0 +1,4 @@
+naive, exit codes of 10 runs (2 = deadlock):
+2 2 0 2 0 2 2 0 2 2 
+solution, exit codes of 10 runs (0 = finished):
+0 0 0 0 0 0 0 0 0 0 
