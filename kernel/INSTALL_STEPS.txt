@@ -1,0 +1,9 @@
+Kernel build notes: syscalls 549 to 551, by Jaffer Khan (2024417)
+Kernel folder: ~/Downloads/linux-7.2.9   Release: 7.2.92024417
+Added dining/dining.c and dining/Makefile (obj-y := dining.o)
+Top Makefile line 827: core-y := hello/ dining/
+Added 549 dp_init, 550 dp_pickup, 551 dp_putdown to syscall_64.tbl
+Built with make, then modules_install, install, reboot
+Build time: more than 2 hours
+Naive runs that deadlocked (out of 10): 
+Problems and fixes: Rebuild recompiled much more than expected, so it took long. No build errors.
