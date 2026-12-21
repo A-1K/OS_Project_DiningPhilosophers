@@ -5,5 +5,5 @@ Top Makefile line 827: core-y := hello/ dining/
 Added 549 dp_init, 550 dp_pickup, 551 dp_putdown to syscall_64.tbl
 Built with make, then modules_install, install, reboot
 Build time: more than 2 hours
-Naive runs that deadlocked (out of 10): 
+Naive runs that deadlocked (out of 10): 8 (depends on thread timing)
 Problems and fixes: Rebuild recompiled much more than expected, so it took long. No build errors.
