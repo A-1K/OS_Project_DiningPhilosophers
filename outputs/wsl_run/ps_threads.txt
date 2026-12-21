@@ -1,0 +1,7 @@
+    PID     LWP NLWP COMMAND
+   1343    1343    6 dining_naive
+   1343    1345    6 dining_naive
+   1343    1346    6 dining_naive
+   1343    1347    6 dining_naive
+   1343    1348    6 dining_naive
+   1343    1349    6 dining_naive

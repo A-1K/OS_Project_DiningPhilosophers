@@ -1,0 +1,2 @@
+gcc -Wall -Wextra -pthread -O0 -g src/dining_naive.c -o dining_naive
+gcc -Wall -Wextra -pthread -O0 -g src/dining_solution.c -o dining_solution

@@ -1,0 +1,13 @@
+Dining Philosophers: 5 philosophers, 5 meals each, waiter OFF
+[  0.000] Philosopher 0 is THINKING
+[  0.000] Philosopher 1 is THINKING
+[  0.000] Philosopher 2 is THINKING
+[  0.000] Philosopher 3 is THINKING
+[  0.000] Philosopher 4 is THINKING
+[  0.054] Philosopher 1 is HUNGRY
+[  0.054] Philosopher 4 is HUNGRY
+[  0.058] Philosopher 0 is HUNGRY
+[  0.142] Philosopher 3 is HUNGRY
+[  0.146] Philosopher 2 is HUNGRY
+
+DEADLOCK: nobody has eaten for 3 seconds (0 of 25 meals done). Giving up.

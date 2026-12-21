@@ -1,0 +1,25 @@
+1337  clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x75c1097ffce8, parent_tid=0x75c1097ff990, exit_signal=0, stack=0x75c108fff000, stack_size=0x7fff80, tls=0x75c1097ff6c0} => {parent_tid=[1338]}, 88) = 1338
+1337  clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x75c108ffece8, parent_tid=0x75c108ffe990, exit_signal=0, stack=0x75c1087fe000, stack_size=0x7fff80, tls=0x75c108ffe6c0} => {parent_tid=[1339]}, 88) = 1339
+1337  clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x75c1087fdce8, parent_tid=0x75c1087fd990, exit_signal=0, stack=0x75c107ffd000, stack_size=0x7fff80, tls=0x75c1087fd6c0} => {parent_tid=[1340]}, 88) = 1340
+1337  clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x75c107ffcce8, parent_tid=0x75c107ffc990, exit_signal=0, stack=0x75c1077fc000, stack_size=0x7fff80, tls=0x75c107ffc6c0} => {parent_tid=[1341]}, 88) = 1341
+1337  clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x75c1077fbce8, parent_tid=0x75c1077fb990, exit_signal=0, stack=0x75c106ffb000, stack_size=0x7fff80, tls=0x75c1077fb6c0} => {parent_tid=[1342]}, 88) = 1342
+1338  futex(0x75c109a14750, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+1342  futex(0x75c109a14750, FUTEX_WAKE_PRIVATE, 1) = 1
+1338  <... futex resumed>)              = 0
+1338  futex(0x75c109a14750, FUTEX_WAKE_PRIVATE, 1) = 0
+1339  futex(0x5c939a02a0a0, FUTEX_WAIT_BITSET_PRIVATE|FUTEX_CLOCK_REALTIME, 0, NULL, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+1342  futex(0x5c939a02a060, FUTEX_WAIT_BITSET_PRIVATE|FUTEX_CLOCK_REALTIME, 0, NULL, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+1338  futex(0x5c939a02a080, FUTEX_WAIT_BITSET_PRIVATE|FUTEX_CLOCK_REALTIME, 0, NULL, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+1341  futex(0x5c939a02a0e0, FUTEX_WAIT_BITSET_PRIVATE|FUTEX_CLOCK_REALTIME, 0, NULL, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+1340  futex(0x5c939a02a0c0, FUTEX_WAIT_BITSET_PRIVATE|FUTEX_CLOCK_REALTIME, 0, NULL, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+1342  <... futex resumed>)              = ?
+1341  <... futex resumed>)              = ?
+1340  <... futex resumed>)              = ?
+1339  <... futex resumed>)              = ?
+1338  <... futex resumed>)              = ?
+1342  +++ exited with 2 +++
+1341  +++ exited with 2 +++
+1340  +++ exited with 2 +++
+1339  +++ exited with 2 +++
+1338  +++ exited with 2 +++
+1337  +++ exited with 2 +++

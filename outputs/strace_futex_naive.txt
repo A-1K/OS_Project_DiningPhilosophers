@@ -1,0 +1,16 @@
+1000  futex(0x5639375ff0a0, FUTEX_WAIT_BITSET_PRIVATE|FUTEX_CLOCK_REALTIME, 0, NULL, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+1003  futex(0x5639375ff060, FUTEX_WAIT_BITSET_PRIVATE|FUTEX_CLOCK_REALTIME, 0, NULL, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+999   futex(0x5639375ff080, FUTEX_WAIT_BITSET_PRIVATE|FUTEX_CLOCK_REALTIME, 0, NULL, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+1002  futex(0x5639375ff0e0, FUTEX_WAIT_BITSET_PRIVATE|FUTEX_CLOCK_REALTIME, 0, NULL, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+1001  futex(0x5639375ff0c0, FUTEX_WAIT_BITSET_PRIVATE|FUTEX_CLOCK_REALTIME, 0, NULL, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+1003  <... futex resumed>)              = ?
+1002  <... futex resumed>)              = ?
+1001  <... futex resumed>)              = ?
+1000  <... futex resumed>)              = ?
+999   <... futex resumed>)              = ?
+1001  +++ exited with 2 +++
+999   +++ exited with 2 +++
+1003  +++ exited with 2 +++
+1002  +++ exited with 2 +++
+1000  +++ exited with 2 +++
+998   +++ exited with 2 +++

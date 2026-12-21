@@ -1,0 +1,6 @@
+date:    Mon Dec 21 00:14:33 PKT 2026
+kernel:  6.6.114.1-microsoft-standard-WSL2
+system:  Ubuntu 26.04.1 LTS
+gcc:     gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+strace:  strace -- version 6.19
+cpus:    8
