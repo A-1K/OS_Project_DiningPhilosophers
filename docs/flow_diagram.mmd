@@ -1,0 +1,19 @@
+flowchart TD
+    subgraph MAIN["Main thread"]
+        M1["main()<br/>start the clock"] --> M2["dp_init(mode)<br/>sem_init · kernel build: syscall 549"]
+        M2 --> M3["pthread_create x 5<br/>system call: clone3"]
+        M3 --> M4["Watch progress every 100 ms<br/>3 s with no meal = DEADLOCK"]
+        M4 --> M5["pthread_join x 5<br/>futex wait"]
+        M5 --> M6["Print summary, exit<br/>write, exit_group"]
+    end
+    subgraph PHIL["Philosopher thread (one of five)"]
+        P1["THINKING<br/>clock_nanosleep 50-150 ms"] --> P2["HUNGRY: dp_pickup(id)<br/>waiter, left fork, right fork<br/>futex wait · kernel: 550"]
+        P2 --> P3["EATING<br/>clock_nanosleep 100 ms"]
+        P3 --> P4["dp_putdown(id)<br/>futex wake · kernel: 551"]
+        P4 --> P5{"5 meals done?"}
+        P5 -- no --> P1
+        P5 -- yes --> P6["DONE<br/>thread returns"]
+    end
+    M3 -. "threads start" .-> P1
+    P6 -. "threads end" .-> M5
+    style P2 fill:#dbeafe,stroke:#2563eb,stroke-width:2px
