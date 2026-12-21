@@ -28,7 +28,7 @@ echo $?
 sudo dmesg | grep dining    # one "init done" line from the kernel for every start
 ```
 
-`dining_naive` does not deadlock on every run because it depends on how the threads happen to be timed. It deadlocked in 8 of 10 runs on our kernel. `dining_solution` finished in 10 of 10.
+`dining_naive` does not deadlock on every run because it depends on how the threads happen to be timed. In the ten runs saved in `outputs/ten_runs_kernel.txt` it deadlocked 7 times and finished 3 times, and in an earlier set of ten (see `kernel/INSTALL_STEPS.txt`) it deadlocked 8 times. `dining_solution` finished in all 10 runs of the saved set.
 
 On a normal kernel the programs print `Function not implemented` and stop with exit code 1, because system calls 549 to 551 don't exist there.
 
@@ -50,6 +50,7 @@ Exit codes: 0 = all good, 1 = set-up failed (for example the system calls are mi
 | `src/dining_naive.c` | `main()` without the waiter |
 | `src/dining_solution.c` | `main()` with the waiter |
 | `outputs/kernel_run.txt` | one run of each program on our custom kernel |
+| `outputs/ten_runs_kernel.txt` | the exit codes of 10 runs of each program on our custom kernel |
 | `docs/` | the flow diagram (`flow_diagram.svg` is the source, `flow_diagram.png` is the picture) |
 
 ## How the program checks itself
