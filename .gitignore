@@ -1,0 +1,13 @@
+# compiled programs
+dining_naive
+dining_solution
+dining_naive_kernel
+dining_solution_kernel
+*.o
+# editor and system files
+.vscode/
+*~
+.DS_Store
+
+# private screenshots, never commit these
+docs/*approval*
