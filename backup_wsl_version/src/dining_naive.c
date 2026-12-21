@@ -1,11 +1,8 @@
-/*
- * dining_naive.c - Dining Philosophers WITHOUT the waiter.
- * This version is meant to deadlock. Every philosopher picks up the left fork,
- * pauses, then waits for the right fork that its neighbour is holding.
- */
+// dining_naive.c - dining philosophers without the waiter.
+// meant to deadlock: everybody takes the left fork, pauses, then waits for the right one
 #include "dining_common.h"
 
 int main(void)
 {
-	return run_simulation(0);	/* mode 0 = no waiter */
+	return run_simulation(0);	// mode 0 = no waiter
 }

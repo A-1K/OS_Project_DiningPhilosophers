@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# run_checks.sh - runs the whole test checklist in one go (Ubuntu or WSL).
-# Usage:   bash run_checks.sh
-# Results are saved in outputs/wsl_run/ so you can paste them into the report.
+# run_checks.sh - runs all the tests in one go (Ubuntu or WSL)
+# usage:   bash run_checks.sh
+# the results are saved in outputs/wsl_run/
 
 cd "$(dirname "$0")" || exit 1
 OUT=outputs/wsl_run

@@ -1,7 +1,5 @@
-/*
- * dining_common.h - the philosopher threads and the main loop.
- * Shared by dining_naive.c (mode 0) and dining_solution.c (mode 1).
- */
+// dining_common.h - the philosopher threads and the main loop.
+// dining_naive.c and dining_solution.c both use this file.
 #ifndef DINING_COMMON_H
 #define DINING_COMMON_H
 
@@ -15,17 +13,17 @@
 #include <pthread.h>
 #include "dp_api.h"
 
-#define MEALS 5			/* every philosopher eats this many times */
-#define DEADLOCK_SECONDS 3	/* no meal for this long = deadlock */
+#define MEALS 5			// meals per philosopher
+#define DEADLOCK_SECONDS 3	// no meal for this long = deadlock
 
 static struct timespec start_time;
-static int eating[N_PHIL];		/* 1 while philosopher i is eating */
-static int meals_eaten[N_PHIL];		/* meals finished by philosopher i */
-static int total_meals;			/* all meals together (for deadlock check) */
-static int finished_threads;		/* philosophers that have finished */
-static int violations;			/* times two neighbours ate together */
+static int eating[N_PHIL];		// 1 while philosopher i is eating
+static int meals_eaten[N_PHIL];		// meals each philosopher has finished
+static int total_meals;			// all meals together, the watcher looks at this
+static int finished_threads;		// philosophers that are done
+static int violations;			// times two neighbours ate together
 
-/* Print one line like:  [  1.234] Philosopher 2 is EATING */
+// print one line like  [  1.234] Philosopher 2 is EATING
 static void say(int id, const char *state)
 {
 	struct timespec now;
@@ -38,7 +36,7 @@ static void say(int id, const char *state)
 	fflush(stdout);
 }
 
-/* Each philosopher thread: think, get hungry, pick up forks, eat, put down. */
+// one philosopher: think, get hungry, pick up forks, eat, put down
 static void *philosopher(void *arg)
 {
 	int id = (int)(long)arg;
@@ -48,15 +46,15 @@ static void *philosopher(void *arg)
 
 	for (int meal = 0; meal < MEALS; meal++) {
 		say(id, "THINKING");
-		usleep(50000 + rand_r(&seed) % 100000);	/* think 50-150 ms */
+		usleep(50000 + rand_r(&seed) % 100000);	// think 50-150 ms
 
 		say(id, "HUNGRY");
 		if (dp_pickup(id) == -1) {
-			perror("dp_pickup (is the custom kernel running?)");
+			perror("dp_pickup");
 			exit(1);
 		}
 
-		/* Safety check: a neighbour must never eat at the same time. */
+		// neighbours must never eat together, so check right after getting both forks
 		__atomic_store_n(&eating[id], 1, __ATOMIC_SEQ_CST);
 		if (__atomic_load_n(&eating[left_neighbour], __ATOMIC_SEQ_CST) ||
 		    __atomic_load_n(&eating[right_neighbour], __ATOMIC_SEQ_CST)) {
@@ -65,7 +63,7 @@ static void *philosopher(void *arg)
 		}
 
 		say(id, "EATING");
-		usleep(100000);					/* eat 100 ms */
+		usleep(100000);					// eat 100 ms
 
 		__atomic_store_n(&eating[id], 0, __ATOMIC_SEQ_CST);
 		meals_eaten[id]++;
@@ -82,7 +80,7 @@ static void *philosopher(void *arg)
 	return NULL;
 }
 
-/* mode 0 = naive (no waiter), mode 1 = waiter. Returns the exit code. */
+// mode 0 = naive (no waiter), mode 1 = waiter. returns the exit code
 static int run_simulation(int mode)
 {
 	pthread_t thread[N_PHIL];
@@ -94,7 +92,7 @@ static int run_simulation(int mode)
 	       N_PHIL, MEALS, mode ? "ON" : "OFF");
 
 	if (dp_init(mode) == -1) {
-		perror("dp_init (is the custom kernel running?)");
+		perror("dp_init");
 		return 1;
 	}
 
@@ -106,7 +104,7 @@ static int run_simulation(int mode)
 		}
 	}
 
-	/* Main thread watches progress: if nobody eats for 3 s, it is a deadlock. */
+	// main thread watches the meal count, 3 s with no new meal = deadlock
 	while (__atomic_load_n(&finished_threads, __ATOMIC_SEQ_CST) < N_PHIL) {
 		usleep(100000);
 		int now_total = __atomic_load_n(&total_meals, __ATOMIC_SEQ_CST);
@@ -117,7 +115,7 @@ static int run_simulation(int mode)
 			printf("\nDEADLOCK: nobody has eaten for %d seconds "
 			       "(%d of %d meals done). Giving up.\n",
 			       DEADLOCK_SECONDS, now_total, N_PHIL * MEALS);
-			return 2;	/* exit code 2 = deadlock */
+			return 2;	// exit code 2 = deadlock
 		}
 	}
 
